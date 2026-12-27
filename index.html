@@ -14,6 +14,14 @@
     <p class="lede" id="lede"></p>
     <p class="source"><span id="source"></span> <label class="linklike" id="open-own">Open your own CSV<input type="file" id="file" accept=".csv,text/csv"></label><button type="button" class="linklike" id="back" hidden>Back to the sample</button></p>
     <p class="error" id="file-error" role="alert" hidden></p>
+    <a class="tea" href="#support" data-when="sample">
+      <svg viewBox="0 0 48 56" width="48" height="56" aria-hidden="true">
+        <clipPath id="glass"><path d="M9 9h26l-3 39a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z"/></clipPath>
+        <g clip-path="url(#glass)"><g class="fill"><rect class="drink" x="6" y="36" width="34" height="50"/><path class="foam" d="M6 37v-3q3-4 6-1 3-4 6-1 4-4 7 0 3-3 6 0 4-3 9 1v4z"/></g></g>
+        <path class="line" d="M9 9h26l-3 39a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z"/><path class="line" d="M34 18h4a5 5 0 0 1 5 5v5a6 6 0 0 1-6 6h-4"/>
+      </svg>
+      <span><b>Buy me a teh tarik</b><small>Only if this helped. No pressure.</small></span>
+    </a>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Views">
@@ -21,7 +29,7 @@
     <button type="button" role="tab" id="tab-compare" aria-controls="compare" data-tab="compare">Compare <span id="tray-count"></span></button>
     <button type="button" role="tab" id="tab-decision" aria-controls="decision" data-tab="decision">Decision</button>
     <button type="button" role="tab" id="tab-method" aria-controls="method" data-tab="method">Method</button>
-    <button type="button" role="tab" id="tab-support" aria-controls="support" data-tab="support" data-when="sample">Support</button>
+    <button type="button" role="tab" id="tab-support" aria-controls="support" data-tab="support" data-when="sample">Donate</button>
   </nav>
 
   <main>
@@ -185,19 +193,23 @@
   </section>
 
   <section id="support" role="tabpanel" aria-labelledby="tab-support" hidden>
-    <h2>Support this work</h2>
-    <p class="lede">One data scientist in Malaysia built this dashboard. It is free to use, change and share. If it helped you choose what to build, a contribution pays for time to keep improving it.</p>
+    <h2>Donate</h2>
+    <p class="lede">I am a small-time data scientist in Malaysia, and I count things for food. This dashboard stays free whether you give or not. You don't owe me anything. Really. But if it talked you out of building the wrong thing, you are welcome to buy me lunch. Teh tarik counts too.</p>
     <div class="give">
       <figure>
         <img src="support/duitnow_qr.png" width="240" height="240" alt="DuitNow QR code that pays Ishafizan Bin Ishak">
-        <figcaption><h3>DuitNow QR, in Malaysia</h3><p>Scan it with a Malaysian banking app or e-wallet that supports DuitNow QR, then enter any amount. Your app should show the name <b>Ishafizan Bin Ishak</b> before you confirm.</p></figcaption>
+        <figcaption><h3>DuitNow QR, in Malaysia</h3><p>Scan it with a Malaysian banking app or e-wallet, then enter any amount. The payment goes to <b>Ishafizan Bin Ishak</b>.</p><p>Reading this on your phone? Take a screenshot, then upload it from your gallery on your app's scan screen. Many banks and e-wallets allow this.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="support/paypal_qr.png" width="240" height="240" alt="PayPal QR code that opens the PayPal page linked beside it">
+        <figcaption><h3>PayPal, from anywhere</h3><p>Scan it, or <a href="https://www.paypal.com/qrcodes/p2pqrc/2HJV9V8899ZCJ" target="_blank" rel="noopener">open the PayPal page</a>. The payment goes to <b>Ishafizan bin Ishak</b>. You will usually need a PayPal account, and PayPal may charge a fee or convert the currency.</p></figcaption>
       </figure>
       <figure>
         <img src="support/btc_qr.png" width="240" height="240" alt="QR code for the Bitcoin address written beside it">
-        <figcaption><h3>Bitcoin, from anywhere</h3><p>Send only BTC, and only on the Bitcoin network. Anything else will be lost. Check that your wallet shows this address:</p><code>3QuPvZkw342TD9JbQkei3m3H3z5HZPbi5K</code></figcaption>
+        <figcaption><h3>Bitcoin, for the brave</h3><p>Send only BTC, and only on the Bitcoin network. Anything else will be lost, and no amount of counting will bring it back.</p><p><code id="btc">3QuPvZkw342TD9JbQkei3m3H3z5HZPbi5K</code></p><button type="button" id="btc-copy">Copy the address</button> <span class="note" id="btc-said" role="status"></span></figcaption>
       </figure>
     </div>
-    <p class="note">Contributions are voluntary. They don't buy features, access or any say in the scores, and they can't be refunded. Nobody will ask you for a payment on this project's behalf by message or email.</p>
+    <p class="note">Donations are voluntary and can't be refunded. They don't buy features, access or a better score for your favourite theme. Check the name or address in your app before you confirm. Anyone can change a copy of this page, so use only the details on <a href="https://ishafizan.github.io/starter-ideas/#support">the original</a>, and ignore any message or email that asks for money on its behalf.</p>
   </section>
   </main>
 </div>

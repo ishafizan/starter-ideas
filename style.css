@@ -204,9 +204,21 @@ code{font-size:.93em;font-family:ui-monospace,Menlo,Consolas,monospace;overflow-
 #fit dt{font-weight:600}#fit dd{margin:0}
 #fit select{min-width:64px;width:auto}
 @media(max-width:600px){#fit dl{grid-template-columns:1fr;gap:0}#fit dd{margin-bottom:8px}}
-.give{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:24px 0}
-.give figure{margin:0;display:flex;gap:20px;align-items:flex-start}
-.give img{width:200px;height:200px;flex:none;background:#fff;border:1px solid var(--rule)}
-.give h3{margin:0 0 6px}.give p{margin:0 0 8px}.give figcaption{display:block}.give code{overflow-wrap:anywhere;font-size:14px}
-@media(max-width:900px){.give{grid-template-columns:1fr}}
-@media(max-width:480px){.tabs{gap:13px}.tabs button{font-size:15px}.give figure{flex-direction:column}.give img{width:240px;height:240px}}
+.give{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:24px 0}
+.give figure{margin:0}.give figcaption{display:block}
+.give img{display:block;width:200px;height:200px;background:#fff;border:1px solid var(--rule);margin-bottom:14px}
+.give h3{margin:0 0 6px}.give p{margin:0 0 8px}.give code{overflow-wrap:anywhere;font-size:14px}
+@media(max-width:900px){.give{grid-template-columns:1fr}.give figure{display:flex;gap:20px}.give img{flex:none}}
+@media(max-width:480px){.tabs{gap:13px}.tabs button{font-size:15px}.give figure{flex-direction:column;gap:0}.give img{width:240px;height:240px}}
+
+/* The donate link: a glass that is nearly empty, and fills when pointed at. */
+.tea{display:inline-flex;align-items:center;gap:14px;margin-top:18px;padding:10px 18px 10px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--sheet);color:var(--ink);text-decoration:none}
+.tea[hidden]{display:none}
+.tea:hover{border-color:var(--ink)}
+.tea b{display:block;font-weight:600}.tea small{color:var(--muted);font-size:14px}
+.tea svg{flex:none}.tea .line{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.tea .drink{fill:light-dark(#b8743a,#c98a4f)}.tea .foam{fill:light-dark(#ecd3b0,#f0dcbd)}
+.tea .fill{transition:transform .7s ease-out}.tea:hover .fill,.tea:focus-visible .fill{transform:translateY(-18px)}
+@media(prefers-reduced-motion:reduce){.tea .fill{transition:none}}
+@media(min-width:1060px){header{position:relative}.tea{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0}}
+@media print{.tea{display:none}}

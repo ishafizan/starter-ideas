@@ -2,13 +2,39 @@
 
 **Which small software businesses really make money, and which would suit you?**
 
-A dashboard for screening business ideas. It shows what each business claims to earn, whether the founder said so or someone estimated it, and how old the figure is. It then helps you compare ideas and rank what to build.
+I wanted to build something people pay for. The internet had plenty of ideas, each one making $50K a month. So I asked the rude question: says who? Then I started counting, and couldn't stop.
+
+- every revenue figure says whether the founder reported it or someone guessed
+- 29 themes, ten venture options, and a score that admits what it doesn't know
+- free and open, with no ads, no tracking and no sign-up
+- made by a team of one, who also makes the tea
 
 **[Try it in your browser](https://ishafizan.github.io/starter-ideas/)** with made-up sample data.
 
 ![The Ideas tab, showing made-up sample data](docs/screenshot.png)
 
-It is a plain web page: no build step, no server, no tracking and no outside services.
+It is a plain web page: no build step, no server and no outside services.
+
+## What the real numbers look like
+
+The sample is invented, but I also ran the dashboard on a private list of real businesses. These are totals from 2,151 software businesses with a revenue figure, December 2026. The list itself isn't here, because it isn't mine to share.
+
+- **Most figures are guesses.** Founders reported 671 of them (31%). The rest are estimates.
+- **The middle business makes $10K a month.** Half fall between $1K and $80K.
+- **Small teams can get there.** Of 346 businesses run by one or two people, 196 make $10K or more.
+- **Many figures are old.** Of 809 with a checked date, 297 are from 2025 or later.
+
+![Middle revenue and the middle half of businesses in each of 29 themes](docs/real-themes.png)
+
+Higher up isn't automatically better. This chart sets what a theme earns against how well it suits one developer in Malaysia:
+
+![Themes by II Venture Score and middle revenue](docs/real-best-themes.png)
+
+Green is what founders reported. Grey is what someone estimated:
+
+![Flow from theme group to evidence to revenue band](docs/real-flow.png)
+
+Read these with care. The list covers businesses that were interesting enough to write about, so the failures are missing and real odds are lower. Nobody has audited the figures.
 
 ## Quick start
 
@@ -24,7 +50,7 @@ It is a plain web page: no build step, no server, no tracking and no outside ser
 | Compare | Put up to 20 ideas side by side |
 | Decision | Rank ten venture options, or any of 21 other themes, on 13 criteria, and see how easily the order changes. You can also rate ideas within one theme |
 | Method | Read how every number is worked out |
-| Support | Contribute to the work |
+| Donate | Buy me lunch |
 
 Each chart has a note on how to read it. **Key takeaways** sums up what is on screen: what the data says, what it means for you and what to consider. The takeaways come from fixed rules in `js/takeaways.js`, not from an AI model.
 
@@ -68,7 +94,7 @@ To build a private page that always opens on your list:
 python3 scripts/make_private.py ideas.csv ../my-private-page --from "My list" --updated "23 December 2026"
 ```
 
-It refuses to write inside this repository, so your data can't end up in a commit by accident. The private page leaves out the Support tab.
+It refuses to write inside this repository, so your data can't end up in a commit by accident. The private page leaves out the Donate tab.
 
 ## The II Venture Score
 
@@ -102,18 +128,34 @@ index.html, style.css   the page
 js/                     calculations (model.js), charts, takeaways and tabs
 data/                   the sample and the scores
 scripts/                make the sample, rebuild the data files, prepare your own list
-docs/                   the scoring method and the screenshot
-support/                payment codes for the Support tab
+docs/                   the scoring method and the pictures in this file
+support/                payment codes for the Donate tab
 tests/                  run with: node --test
 ```
 
-Found a mistake or have an idea? [Open an issue](https://github.com/ishafizan/starter-ideas/issues).
+## If it helped you
 
-## Support this work
+You don't owe me anything. Really. But if it saved you from building the wrong thing for six months, here is what keeps it going:
 
-If the dashboard helped you, you can contribute by DuitNow QR or Bitcoin on the [Support tab](https://ishafizan.github.io/starter-ideas/#support).
+- 🔍 **Tell me where I'm wrong.** [Open an issue](https://github.com/ishafizan/starter-ideas/issues). It stings for about ten minutes. Then the page is right.
+- 🧮 **Score some themes yourself.** So far one AI model and I have done it, and we don't agree. The guide is in [docs/SCORE_METHOD.md](docs/SCORE_METHOD.md).
+- 🍚 **Buy me lunch.** Any amount. I count things for a living, so believe me, I will notice every ringgit.
 
-**Publishing your own copy?** Remove the Support tab and the `support/` folder, or put in your own codes. The ones here pay the author.
+## Donate
+
+Donations are voluntary and don't buy features, access or any say in the scores.
+
+**From Malaysia:** the DuitNow QR code is on the [Donate tab](https://ishafizan.github.io/starter-ideas/#support). It pays Ishafizan Bin Ishak.
+
+**PayPal:** [open the PayPal page](https://www.paypal.com/qrcodes/p2pqrc/2HJV9V8899ZCJ). It pays Ishafizan bin Ishak.
+
+**Bitcoin:** send BTC on the Bitcoin network only. Anything else will be lost.
+
+```text
+3QuPvZkw342TD9JbQkei3m3H3z5HZPbi5K
+```
+
+**Publishing your own copy?** Remove the Donate tab and the `support/` folder, or put in your own codes. Otherwise your visitors will be buying my lunch.
 
 ## Licence
 

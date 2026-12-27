@@ -225,6 +225,10 @@
   if (!SET.sample) $('collected-note').textContent = `This page shows ${count(M.parseCSV(SET.csv).length)} businesses, collected from ${SET.from}. Last update: ${SET.updated}. The list belongs to its source, so keep this page private unless you have permission to share it.`;
   load(SET.csv);
   show(location.hash.slice(1));
+  $('btc-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('btc').textContent); $('btc-said').textContent = 'Copied. Check it after you paste.'; }
+    catch { getSelection().selectAllChildren($('btc')); $('btc-said').textContent = 'Selected. Copy it from here.'; }
+  });
   // Charts are drawn to the width they have, so they are drawn again when it changes.
   [['chart', () => { drawChart(); drawTable(); }], ['compare-chart', drawCompareChart]].forEach(([id, draw]) => { let width = $(id).clientWidth; new ResizeObserver(() => { const w = $(id).clientWidth; if (w && w !== width) { width = w; draw(); } }).observe($(id)); });
 })();
