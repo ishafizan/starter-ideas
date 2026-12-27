@@ -63,3 +63,9 @@ test('each draft score is the average of its two panel readings', () => {
   const p = M.parseCSV(read('theme_panel.csv'));
   themeList.filter((t) => t.draft).forEach((t) => { const two = p.filter((x) => +x.theme === t.code); assert.equal(two.length, 2, t.name); M.CRITERIA.forEach((c) => { if (c.k !== 'cost') assert.equal(t.points[c.k], (+two[0][c.k] + +two[1][c.k]) / 2, t.name + ' ' + c.k); }); });
 });
+
+test('index.html is stamped with the current style sheet and scripts (if not, run scripts/build_data.py)', () => {
+  const root = path.join(__dirname, '..'), found = [...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/(?:href|src)="((?:style\.css|(?:js|data)\/[\w./]+\.js))(?:\?v=(\w+))?"/g)];
+  assert.ok(found.length >= 9);
+  found.forEach(([, file, code]) => assert.equal(code, require('crypto').createHash('sha256').update(fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8), file));
+});

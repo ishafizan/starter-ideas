@@ -112,7 +112,7 @@ The points add up to 110 and are scaled to 100.
 
 **Treat it as one opinion.** Claude, an AI model, gave every score using the author's rubric. The author signed off the November 2026 ranking of ten options. The author's own scores for 10 of the 21 draft themes put them in a different order, and the score hasn't been shown to predict revenue. The scoring guide, tests and limits are in [docs/SCORE_METHOD.md](docs/SCORE_METHOD.md).
 
-To rank your own options, edit the files below and run `python3 scripts/build_data.py`. Keep the same columns.
+To rank your own options, edit the files below and run `python3 scripts/build_data.py`. Keep the same columns. Run it after changing `style.css` or `js/` too, so that visitors get the new version straight away.
 
 | File | Holds |
 |---|---|
