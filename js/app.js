@@ -208,7 +208,7 @@
   }
 
   // ---- tabs, each with its own address
-  const tabs = [...document.querySelectorAll('[data-tab]')];
+  const tabs = [...document.querySelectorAll('[data-tab]')].filter((t) => SET.sample || t.dataset.when !== 'sample');
   function show(name) {
     if (!tabs.some((t) => t.dataset.tab === name)) name = 'ideas';
     tabs.forEach((t) => { const on = t.dataset.tab === name; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; $(t.dataset.tab).hidden = !on; });

@@ -1,41 +1,50 @@
 # starter-ideas
 
-A dashboard for screening small software business ideas: what each one claims to earn, whether the founder said so or someone estimated it, and how old the figure is. It also shows how ten venture options were ranked with a weighted decision matrix.
+**Which small software businesses really make money, and which would suit you?**
+
+A dashboard for screening business ideas. It shows what each business claims to earn, whether the founder said so or someone estimated it, and how old the figure is. It then helps you compare ideas and rank what to build.
+
+**[Try it in your browser](https://ishafizan.github.io/starter-ideas/)** with made-up sample data.
 
 ![The Ideas tab, showing made-up sample data](docs/screenshot.png)
 
-It is a plain web page with no build step, no server and no outside services.
+It is a plain web page: no build step, no server, no tracking and no outside services.
+
+## Quick start
+
+1. Download or clone this repository.
+2. Open `index.html` in a browser.
+3. Press **Open your own CSV** to use your own list. The file stays in your browser.
+
+## What each tab does
+
+| Tab | Use it to |
+|---|---|
+| Ideas | Filter the list, see it in seven charts and sort the table. You choose how much each part of the screen score counts |
+| Compare | Put up to 20 ideas side by side |
+| Decision | Rank ten venture options, or any of 21 other themes, on 13 criteria, and see how easily the order changes. You can also rate ideas within one theme |
+| Method | Read how every number is worked out |
+| Support | Contribute to the work |
+
+Each chart has a note on how to read it. **Key takeaways** sums up what is on screen: what the data says, what it means for you and what to consider. The takeaways come from fixed rules in `js/takeaways.js`, not from an AI model.
 
 ## The data here is made up
 
-**This repository contains no Starter Story data.** The 240 businesses in `data/sample_ideas.csv` are invented, and so are their numbers. Don't draw conclusions about the market from them.
+**This repository contains no Starter Story data.** The 240 businesses in `data/sample_ideas.csv` and their numbers are invented, so they say nothing about the real market.
 
-The dashboard was designed around the kind of listing found on [Starter Story](https://www.starterstory.com), but it is an independent project with no connection to Starter Story or HubSpot.
+The dashboard was designed around the kind of listing found on [Starter Story](https://www.starterstory.com). It is an independent project with no connection to Starter Story or HubSpot.
 
-To screen real businesses, you need to collect your own data. Before you do:
+To screen real businesses, collect your own data, and check first that you may:
 
-- **Read Starter Story's terms first.** At the time of writing (December 2026) they point to the [HubSpot Website Terms of Use](https://legal.hubspot.com/website-terms-of-use). Those limit content to personal, non-commercial use, and restrict high-volume automated access, copying, distribution and publishing.
-- **Whether and how you collect it is your responsibility.** If your use goes beyond the terms, ask for written permission. The same goes for any other site.
+- **Read the site's terms.** In December 2026, Starter Story's pointed to the [HubSpot Website Terms of Use](https://legal.hubspot.com/website-terms-of-use). Those allow personal, non-commercial use only, and restrict automated access, copying and sharing.
+- **Ask for written permission** if your use goes further. How you collect data is your responsibility.
 - **Keep what you collect private.** Don't commit it to a public fork. `.gitignore` blocks every CSV except the five that belong here.
 
 No scraper is included. This is a plain summary, not legal advice.
 
-## Use it
+## Use your own list
 
-Download the repository and open `index.html` in a browser. To use your own list, press **Open your own CSV**. The file is read in your browser and isn't uploaded anywhere.
-
-| Tab | What it does |
-|---|---|
-| Ideas | Seven charts, each with a note on how to read it, and a table. Both follow the search, theme and other filters. The screen score's weights can be changed |
-| Compare | Up to 20 ideas side by side, as a scatter chart, signal by signal, and as a flow chart |
-| Decision | Ten venture options ranked on 13 criteria, with checks on how firm the order is. Tick options in or out, or add any of 21 other themes. A second table lets you rate ideas within one theme |
-| Method | How everything is worked out |
-
-**Key takeaways** sums up whatever is on screen in up to five points: what the data says, what it means for you and what to consider. They come from fixed rules in `js/takeaways.js`, not from an AI model.
-
-### Your own CSV
-
-Only `domain` (or `idea`), `revenue` and `evidence` are needed. All columns:
+Only `domain` (or `idea`), `revenue` and `evidence` are needed.
 
 | Column | Value |
 |---|---|
@@ -53,39 +62,59 @@ Only `domain` (or `idea`), `revenue` and `evidence` are needed. All columns:
 
 If your list has free text such as "Founded 2014, 20 people, $4K to start", `scripts/prepare_csv.py` can pull the numbers out. Run it with `--help` for the details.
 
-### A private page built around your list
-
-`scripts/make_private.py` copies the page into a folder of its own with your list built in, so it opens on your data every time:
+To build a private page that always opens on your list:
 
 ```bash
-python3 scripts/make_private.py ideas.csv ../starter-ideas-private --from "My list" --updated "23 December 2026"
+python3 scripts/make_private.py ideas.csv ../my-private-page --from "My list" --updated "23 December 2026"
 ```
 
-It refuses to write inside this repository, so collected data can't end up in a commit by accident.
+It refuses to write inside this repository, so your data can't end up in a commit by accident. The private page leaves out the Support tab.
 
-## The II Venture Score and the decision scores
+## The II Venture Score
 
-The II Venture Score (Ishafizan's Index for ventures) rates a theme, not a business, from 0 to 100. It uses 13 criteria in five areas: business and regional fit (30 points), technical (25), financial (25), Malaysian grants (20) and near-zero running cost (10). The full scoring guide, the tests it was put through and its limits are in [docs/SCORE_METHOD.md](docs/SCORE_METHOD.md).
+The II Venture Score (Ishafizan's Index for ventures) rates a **theme**, such as "Online store tools", from 0 to 100. It asks how well the theme suits one Python developer working alone from Malaysia.
 
-`data/decision_scores.csv` holds real scores, not samples. Claude, an AI model, gave them in November 2026 using the author's rubric, and the author signed off the ranking. They are judgements for one Python developer working alone from Malaysia, and they include fit with Malaysian grant schemes. Monthly costs are estimates. `data/theme_scores.csv` scores 29 themes on the same criteria; rows marked `draft` were scored by Claude, an AI model, and no person has confirmed them. `data/theme_panel.csv` has the two readings behind each draft. Edit either file and run `python3 scripts/build_data.py` to rank your own options; the page expects the same columns.
+| Area | Points |
+|---|---|
+| Business and regional fit | 30 |
+| Technical | 25 |
+| Financial | 25 |
+| Malaysian grants | 20 |
+| Near-zero running cost | 10 |
 
-## Files
+The points add up to 110 and are scaled to 100.
+
+**Treat it as one opinion.** Claude, an AI model, gave every score using the author's rubric. The author signed off the November 2026 ranking of ten options. The author's own scores for 10 of the 21 draft themes put them in a different order, and the score hasn't been shown to predict revenue. The scoring guide, tests and limits are in [docs/SCORE_METHOD.md](docs/SCORE_METHOD.md).
+
+To rank your own options, edit the files below and run `python3 scripts/build_data.py`. Keep the same columns.
+
+| File | Holds |
+|---|---|
+| `data/decision_scores.csv` | The ten options. Monthly costs are estimates |
+| `data/theme_scores.csv` | The 29 themes |
+| `data/theme_panel.csv` | The two readings behind each draft theme. If you change a draft score, change these too, or the tests will fail |
+| `data/theme_questions.csv` | The questions for rating ideas within one theme |
+
+## What's in the repository
 
 ```
-index.html, style.css      the page
-js/model.js                scores, filters and decision matrix, with no page code
-js/charts.js               the charts
-js/takeaways.js            the rules behind Key takeaways
-js/app.js, js/decision.js  the tabs
-data/                      made-up sample, the decision scores, the II Venture Scores and the questions for each theme
-scripts/make_sample.py     makes the sample
-scripts/build_data.py      wraps the CSVs so the page opens straight from disk
-scripts/make_private.py    builds a private copy around your own list
-scripts/prepare_csv.py     turns your own list into the dashboard's CSV
-docs/SCORE_METHOD.md       how the II Venture Score works, its tests and its limits
-tests/                     run with: node --test
+index.html, style.css   the page
+js/                     calculations (model.js), charts, takeaways and tabs
+data/                   the sample and the scores
+scripts/                make the sample, rebuild the data files, prepare your own list
+docs/                   the scoring method and the screenshot
+support/                payment codes for the Support tab
+tests/                  run with: node --test
 ```
+
+Found a mistake or have an idea? [Open an issue](https://github.com/ishafizan/starter-ideas/issues).
+
+## Support this work
+
+If the dashboard helped you, you can contribute by DuitNow QR or Bitcoin on the [Support tab](https://ishafizan.github.io/starter-ideas/#support).
+
+**Publishing your own copy?** Remove the Support tab and the `support/` folder, or put in your own codes. The ones here pay the author.
 
 ## Licence
 
-Code, sample data and decision scores: MIT (see `LICENSE`). The Archivo typeface is under the SIL Open Font License (see `fonts/OFL.txt`).
+Code, sample data and scores: MIT (see `LICENSE`). The Archivo typeface is under the SIL Open Font License (see `fonts/OFL.txt`).

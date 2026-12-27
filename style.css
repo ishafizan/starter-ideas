@@ -204,3 +204,9 @@ code{font-size:.93em;font-family:ui-monospace,Menlo,Consolas,monospace;overflow-
 #fit dt{font-weight:600}#fit dd{margin:0}
 #fit select{min-width:64px;width:auto}
 @media(max-width:600px){#fit dl{grid-template-columns:1fr;gap:0}#fit dd{margin-bottom:8px}}
+.give{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:24px 0}
+.give figure{margin:0;display:flex;gap:20px;align-items:flex-start}
+.give img{width:200px;height:200px;flex:none;background:#fff;border:1px solid var(--rule)}
+.give h3{margin:0 0 6px}.give p{margin:0 0 8px}.give figcaption{display:block}.give code{overflow-wrap:anywhere;font-size:14px}
+@media(max-width:900px){.give{grid-template-columns:1fr}}
+@media(max-width:480px){.tabs{gap:13px}.tabs button{font-size:15px}.give figure{flex-direction:column}.give img{width:240px;height:240px}}
