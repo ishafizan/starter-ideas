@@ -58,3 +58,8 @@ test('every theme has two or three questions of its own, with different labels',
   const q = M.parseCSV(read('theme_questions.csv'));
   themeList.forEach((t) => { const own = q.filter((x) => +x.theme === t.code); assert.ok(own.length >= 2 && own.length <= 3, t.name); assert.equal(new Set(own.map((x) => x.label)).size, own.length); own.forEach((x) => assert.match(x.question, /\?$/)); });
 });
+
+test('each draft score is the average of its two panel readings', () => {
+  const p = M.parseCSV(read('theme_panel.csv'));
+  themeList.filter((t) => t.draft).forEach((t) => { const two = p.filter((x) => +x.theme === t.code); assert.equal(two.length, 2, t.name); M.CRITERIA.forEach((c) => { if (c.k !== 'cost') assert.equal(t.points[c.k], (+two[0][c.k] + +two[1][c.k]) / 2, t.name + ' ' + c.k); }); });
+});

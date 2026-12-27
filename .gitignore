@@ -6,4 +6,5 @@ __pycache__/
 !data/decision_scores.csv
 !data/theme_scores.csv
 !data/theme_questions.csv
+!data/theme_panel.csv
 private/

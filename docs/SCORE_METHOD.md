@@ -1,6 +1,6 @@
 # How the II Venture Score works
 
-Version 1, 27 December 2026
+Version 1.1, 27 December 2026
 
 ## What it measures
 
@@ -10,9 +10,31 @@ It does not rate the businesses in a theme, predict revenue or advise anyone to 
 
 ## Who scored
 
-The author set the rubric, the weights and the budget. **Claude, an AI model, gave every score.** Eight themes were scored in November 2026, each through one specific product, and the author signed off that ranking. The other 21 were scored as whole themes in December 2026. They are marked "draft" because the author hasn't reviewed them.
+The author set the rubric, the weights and the budget. **Claude, an AI model, gave every score.** Eight themes were scored in November 2026, each through one specific product, and the author signed off that ranking. The other 21 were scored as whole themes in December 2026 by the role panel described below. They are marked "draft" because no person has confirmed them.
 
-Scores given to one product run higher (middle score 73.9) than scores given to a whole theme (62.3), so the two groups shouldn't be compared closely.
+Scores given to one product run higher (middle score 73.9) than scores given to a whole theme (56.8), so the two groups shouldn't be compared closely.
+
+## The role panel
+
+Claude read each of the 21 draft themes twice, and the final score is the average of the two readings. Both are in `data/theme_panel.csv`.
+
+| Reading | Who | Rows |
+|---|---|---|
+| Specialist | Business development lead | Pricing power, Distribution, Local moat |
+| | Developer | Build speed |
+| | Chief digital scientist | Data, AI efficiency, Own technology |
+| | Finance lead | Path to target, Cost to serve, Capital |
+| Sceptic | A reviewer looking for reasons to mark down | The ten rows above |
+
+The two readings are close (rank correlation 0.94, never more than 2 points apart). **That is not evidence of accuracy.** One model played every role, and it had already seen the first draft and the author's scores.
+
+Policy fit and Grant track follow a fixed rule instead of an opinion, based on official pages read on 27 December 2026:
+
+- Policy fit = 3, plus 2 for a named MDEC promoted sector, 1 if a business could be the end-user partner, 1 for a promoted technology such as AI or big data.
+- Grant track = 2, plus 1 for each of the same three.
+- No theme gets full marks. MDEC's [catalyst grant](https://mdec.my/grants/mdcg) needs an unrelated end-user partner and shows no current opening date. Its [AI grant](https://mdec.my/grants/mdag-ai) says applications ran until 18 July 2025. The 2026 priorities in [MOSTI's briefing](https://sdb.mosti.gov.my/sdbcms/wp-content/uploads/2026/02/TAKLIMAT-DANA-RMK13.pdf) are nuclear, space, biotechnology, hydrogen and advanced materials.
+
+Compared with the first draft, the order is similar (rank correlation 0.87). The largest falls are SEO and AI search visibility (10.0 points), Learning and exam prep (9.1) and AI agents and automation (8.6).
 
 ## Scoring guide
 
@@ -46,11 +68,11 @@ Run on 27 December 2026. Fixed random seeds were used.
 
 | Test | Result | What it means |
 |---|---|---|
-| Every score moves by -1, 0 or +1 at random and every monthly cost is halved to doubled, 20,000 times | Document data extraction, Compliance software and Developer utility APIs stay in the top five in at least 98% of runs. They come first in 37%, 40% and 18% | The top group is steady. First place isn't |
-| The same runs, pair by pair | Two themes 4 to 5 points apart keep their order in 87% of runs, 5 to 6 points in 92% | Treat a gap under 5 points as level |
-| Each area's weight moves from half to double, 20,000 times | Middle rank correlation with the original order 0.99; 95% of the runs checked are above 0.95. Document data extraction is first in 73% | The order depends little on the weights |
-| One criterion left out at a time | The order stays close (lowest rank correlation 0.97). The biggest single move is 7 places, when build speed is left out | No single criterion decides the result |
-| Overlap between criteria | Pricing power and path to target move together (0.92), as do cost to serve and near-zero cost (0.91) | Two ideas are partly counted twice. Leaving out path to target and near-zero cost gives the same top five |
+| Every score moves by -1, 0 or +1 at random and every monthly cost is halved to doubled, 20,000 times | Document data extraction, Compliance software and Developer utility APIs stay in the top five in at least 97% of runs. They come first in 37%, 40% and 18% | The top group is steady. First place isn't |
+| The same runs, pair by pair | Two themes 4 to 5 points apart keep their order in 88% of runs, 5 to 6 points in 92% | Treat a gap under 5 points as level |
+| Each area's weight moves from half to double, 20,000 times | Middle rank correlation with the original order 0.99; 95% of the runs checked are at 0.95 or more. Document data extraction is first in 73% | The order depends little on the weights |
+| One criterion left out at a time | The order stays close (lowest rank correlation 0.96). The biggest single move is 6 places, when AI efficiency is left out | No single criterion decides the result |
+| Overlap between criteria | Pricing power and path to target move together (0.87), as do cost to serve and near-zero cost (0.90) | Two ideas are partly counted twice. Leaving out path to target and near-zero cost gives the same top four |
 | Spread | Grant track runs only from 2 to 4 out of 7 | It hardly separates the themes |
 
 ### Compared with real revenue
@@ -59,22 +81,23 @@ The scores were compared with the author's private list of 2,151 software busine
 
 | Revenue measure for each theme | Themes | Rank correlation | Range |
 |---|---|---|---|
-| Middle revenue, all figures | 26 | 0.51 | 0.12 to 0.78 |
-| Middle revenue, founder-reported only | 23 | 0.31 | -0.13 to 0.68 |
-| Middle revenue, figures dated 2025 or later | 20 | 0.22 | -0.26 to 0.64 |
-| Middle revenue, teams of one or two | 18 | 0.29 | -0.26 to 0.79 |
-| Share of one- and two-person teams at $10K a month or more | 18 | 0.42 | -0.07 to 0.75 |
+| Middle revenue, all figures | 26 | 0.63 | 0.29 to 0.84 |
+| Middle revenue, founder-reported only | 23 | 0.38 | -0.06 to 0.72 |
+| Middle revenue, figures dated 2025 or later | 20 | 0.36 | -0.14 to 0.74 |
+| Middle revenue, teams of one or two | 18 | 0.26 | -0.30 to 0.80 |
+| Share of one- and two-person teams at $10K a month or more | 18 | 0.38 | -0.14 to 0.72 |
 
-Only the first result is clearly above zero, and most of the figures behind it are estimates. The measures that match the score's purpose best, the last two, are unclear. **The score hasn't been shown to predict revenue.** A theme also explains only about 10% of the differences in revenue between businesses, so the choice of theme matters far less than everything else about a business.
+Only the first result is clearly above zero, and most of the figures behind it are estimates. It was 0.51 in version 1. The rise proves nothing, because Claude had seen that result before scoring version 1.1. The measures that match the score's purpose best, the last two, are unclear. **The score hasn't been shown to predict revenue.** A theme also explains only about 10% of the differences in revenue between businesses, so the choice of theme matters far less than everything else about a business.
 
 ## Limits
 
-- One AI model gave all the scores. Agreement with a person has not been measured.
+- One AI model gave all the scores.
+- **The author's own scores don't agree with them.** The author scored 10 draft themes on 27 December 2026, after having seen the dashboard. Leaving out near-zero cost, which is calculated, the order of the themes had a rank correlation of -0.04 with version 1 and 0.02 with version 1.1. In the author's scores, 41 of 120 were 1 and three criteria had full marks for every theme.
 - The same model sorted the businesses into themes and drafted the scores, so the comparison with revenue isn't fully independent.
 - The businesses are ones that were interesting enough to write about. Failed ones are missing.
-- Grant rules change. The grant scores reflect a judgement in late 2026, not a check of eligibility.
+- Grant rules change. The grant rows are a rough rule, not a check of eligibility.
 
 ## What would change it
 
-- **A person scores a sample of themes without seeing these scores.** Where the two differ by more than two points on a criterion, the reason is written down and the guide is made clearer.
+- **More people score a sample of themes without seeing these scores.** Where they differ by more than two points on a criterion, the reason is written down and the guide is made clearer.
 - **Version 2** may merge the overlapping criteria. Any change gets a new version number, so scores from different versions aren't mixed.

@@ -16,7 +16,7 @@ To screen real businesses, you need to collect your own data. Before you do:
 
 - **Read Starter Story's terms first.** At the time of writing (December 2026) they point to the [HubSpot Website Terms of Use](https://legal.hubspot.com/website-terms-of-use). Those limit content to personal, non-commercial use, and restrict high-volume automated access, copying, distribution and publishing.
 - **Whether and how you collect it is your responsibility.** If your use goes beyond the terms, ask for written permission. The same goes for any other site.
-- **Keep what you collect private.** Don't commit it to a public fork. `.gitignore` blocks every CSV except the four that belong here.
+- **Keep what you collect private.** Don't commit it to a public fork. `.gitignore` blocks every CSV except the five that belong here.
 
 No scraper is included. This is a plain summary, not legal advice.
 
@@ -67,7 +67,7 @@ It refuses to write inside this repository, so collected data can't end up in a 
 
 The II Venture Score (Ishafizan's Index for ventures) rates a theme, not a business, from 0 to 100. It uses 13 criteria in five areas: business and regional fit (30 points), technical (25), financial (25), Malaysian grants (20) and near-zero running cost (10). The full scoring guide, the tests it was put through and its limits are in [docs/SCORE_METHOD.md](docs/SCORE_METHOD.md).
 
-`data/decision_scores.csv` holds real scores, not samples. Claude, an AI model, gave them in November 2026 using the author's rubric, and the author signed off the ranking. They are judgements for one Python developer working alone from Malaysia, and they include fit with Malaysian grant schemes. Monthly costs are estimates. `data/theme_scores.csv` scores 29 themes on the same criteria; rows marked `draft` were drafted by Claude, an AI model, and are not yet reviewed. Edit either file and run `python3 scripts/build_data.py` to rank your own options; the page expects the same columns.
+`data/decision_scores.csv` holds real scores, not samples. Claude, an AI model, gave them in November 2026 using the author's rubric, and the author signed off the ranking. They are judgements for one Python developer working alone from Malaysia, and they include fit with Malaysian grant schemes. Monthly costs are estimates. `data/theme_scores.csv` scores 29 themes on the same criteria; rows marked `draft` were scored by Claude, an AI model, and no person has confirmed them. `data/theme_panel.csv` has the two readings behind each draft. Edit either file and run `python3 scripts/build_data.py` to rank your own options; the page expects the same columns.
 
 ## Files
 
