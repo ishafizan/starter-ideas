@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+# Never publish collected data: only the made-up sample and the decision scores belong here.
+*.csv
+!data/sample_ideas.csv
+!data/decision_scores.csv
+!data/theme_scores.csv
+!data/theme_questions.csv
+private/

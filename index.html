@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starter ideas</title>
+<meta name="claude:search" content="A dashboard for screening small software business ideas by revenue, how the revenue is known and how old the figure is. It has a switcher of seven charts, key takeaways that follow the filters, a sortable table with adjustable score weights, a side-by-side comparison with charts, and a weighted decision matrix of venture options. Looks like a pale green accounts ledger.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Which small software businesses really make money?</h1>
+    <p class="lede" id="lede"></p>
+    <p class="source"><span id="source"></span> <label class="linklike" id="open-own">Open your own CSV<input type="file" id="file" accept=".csv,text/csv"></label><button type="button" class="linklike" id="back" hidden>Back to the sample</button></p>
+    <p class="error" id="file-error" role="alert" hidden></p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-ideas" aria-controls="ideas" data-tab="ideas">Ideas</button>
+    <button type="button" role="tab" id="tab-compare" aria-controls="compare" data-tab="compare">Compare <span id="tray-count"></span></button>
+    <button type="button" role="tab" id="tab-decision" aria-controls="decision" data-tab="decision">Decision</button>
+    <button type="button" role="tab" id="tab-method" aria-controls="method" data-tab="method">Method</button>
+  </nav>
+
+  <main>
+  <section id="ideas" role="tabpanel" aria-labelledby="tab-ideas">
+    <div class="starts"><span>Start with</span><button type="button" data-start="solo"></button><button type="button" data-start="fresh"></button><button type="button" data-start="short"></button></div>
+    <div class="filters">
+      <label class="wide">Search<input type="search" id="f-q" data-f="q" placeholder="Name, description or customers"></label>
+      <label>Theme<select id="f-theme" data-f="theme"></select></label>
+      <label>Revenue a month<select id="f-rev" data-f="rev"><option value="any">Any amount</option><option value="lt10k">Under $10K</option><option value="10k">$10K or more</option><option value="10-50k">$10K to $50K</option><option value="10-300k">$10K to $300K</option><option value="">Any, including no figure</option></select></label>
+      <label>Evidence<select id="f-ev" data-f="ev"><option value="">Any</option><option value="Reported">Founder-reported</option><option value="Estimated">Estimate</option></select></label>
+      <label>Figure dated<select id="f-age" data-f="age"><option value="">Any date</option><option value="recent" id="recent-option"></option><option value="2020">2020 or later</option><option value="old">Before 2020</option><option value="none">No date known</option></select></label>
+    </div>
+    <details class="more" id="more-filters">
+      <summary>More filters</summary>
+      <div class="filters">
+        <label>Type<select id="f-type" data-f="type"><option value="Software">Software</option><option value="Non-software">Non-software</option><option value="">Any</option></select></label>
+        <label>List<select id="f-list" data-f="list"><option value="">Any</option><option value="saas">Micro-SaaS</option><option value="ios">iOS apps</option><option value="ai">AI ideas</option></select></label>
+        <label>Team<select id="f-team" data-f="team"><option value="">Any size</option><option value="1">One person</option><option value="3">Up to 3</option><option value="10">Up to 10</option></select></label>
+        <label>II Venture Score<select id="f-decision" data-f="decision"><option value="">Any</option><option value="60">60 or more</option><option value="70">70 or more</option><option value="75">75 or more</option><option value="80">80 or more</option></select></label>
+        <label>Sort by<select id="f-sort" data-f="sort"><option value="score">Screen score</option><option value="revenue">Revenue</option><option value="dated">Newest figure</option><option value="team">Smallest team</option><option value="cost">Lowest starting cost</option><option value="solo">Solo score</option><option value="founded">Newest founded</option><option value="decision">II Venture Score</option><option value="name">Name</option></select></label>
+      </div>
+    </details>
+    <div class="tags" id="tags" aria-label="Filters in use"></div>
+
+    <figure>
+      <div class="switch" id="switch" role="group" aria-label="Choose a chart"></div>
+      <figcaption><h2 id="chart-title"></h2><button type="button" class="key" id="key-ideas">Key takeaways</button></figcaption>
+      <p class="legend" id="legend"><span class="dot solid"></span>Founder-reported <span class="dot"></span>Estimate<span id="legend-top"><span class="dot ringed"></span>First 20 in the table</span></p>
+      <div class="chart" id="chart"></div>
+      <details class="how"><summary>How to read this chart</summary><p id="chart-how"></p></details>
+    </figure>
+
+    <div class="tablehead">
+      <h2 id="count"></h2>
+      <div class="actions"><button type="button" id="weights-toggle" aria-expanded="false" aria-controls="weights">Change score weights</button><button type="button" id="fill">Compare the top 20</button></div>
+    </div>
+    <p class="note">Press an idea to see its details. Tick ideas to compare them.</p>
+    <div id="weights" class="weights" hidden></div>
+    <p class="note" id="ties"></p>
+    <table class="ideas">
+      <colgroup><col class="c-tick"><col><col class="c-rev"><col class="c-date"><col class="c-team"><col class="c-cost"><col class="c-theme"><col class="c-score"><col class="c-dec"></colgroup>
+      <thead><tr>
+        <th><span class="sr">Compare</span></th><th data-sort="name">Idea</th><th class="n" data-sort="revenue">Revenue a month</th><th class="h-date" data-sort="dated">Figure dated</th>
+        <th class="n h-team" data-sort="team">Team</th><th class="n h-cost" data-sort="cost">Cost to start</th><th class="h-theme">Theme</th><th class="n" data-sort="score" data-help="score">Score</th><th class="n h-dec" data-sort="decision" data-help="ii">II Venture Score</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="after"><span id="shown"></span> <button type="button" id="more">Show 50 more</button></p>
+  </section>
+
+  <section id="compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+    <div class="tablehead"><h2 id="compare-title"></h2><div class="actions"><button type="button" class="key" id="key-compare">Key takeaways</button><button type="button" id="tray-clear">Remove all</button></div></div>
+    <p class="note" id="compare-empty">Tick two or more ideas in the Ideas table, or press "Compare the top 20" above it. The choice stays in this browser.</p>
+    <figure id="compare-figure">
+      <div class="switch" id="compare-switch" role="group" aria-label="Choose a chart"></div>
+      <figcaption><h3 id="compare-chart-title"></h3><p class="legend" id="compare-legend"><span class="dot solid"></span>Founder-reported <span class="dot"></span>Estimate</p></figcaption>
+      <div class="chart" id="compare-chart"></div>
+      <details class="how"><summary>How to read this chart</summary><p id="compare-how"></p></details>
+    </figure>
+    <div id="compare-body"></div>
+  </section>
+
+  <section id="decision" role="tabpanel" aria-labelledby="tab-decision" hidden>
+    <h2 class="big" id="d-title"></h2>
+    <p class="lede" id="d-lede"></p>
+    <p class="note">Claude, an AI model, scored every option against the author's rubric, for one Python developer working alone from Malaysia. The author signed off the November ranking; themes marked "draft" still need his review. Monthly costs are estimates.</p>
+    <div class="split">
+      <div>
+        <h3>Choose what to rank</h3>
+        <div class="picks" id="d-options"></div>
+        <details class="how" id="d-more"><summary>Add other themes (<span id="d-more-count"></span>)</summary><div id="d-themes-pick"></div></details>
+        <div class="actions"><button type="button" id="d-default">Back to the ten options</button><button type="button" id="d-none">Untick all</button></div>
+      </div>
+      <div>
+        <h3>Change what matters</h3>
+        <p class="note">1 keeps the original weight, 0 leaves the area out, 2 doubles it.</p>
+        <div id="d-sliders" class="sliders"></div>
+        <button type="button" id="d-reset">Back to original weights</button>
+      </div>
+    </div>
+    <div id="d-results">
+    <h3>The ranking</h3>
+    <div class="scroll"><table class="rank"><thead><tr><th class="n">Rank</th><th>Option</th><th class="strip-h">Total out of 100</th><th class="n">Total</th><th class="n">Monthly cost</th><th>Clears minimums</th></tr></thead><tbody id="d-rank"></tbody></table></div>
+    <details class="how"><summary>How to read this chart</summary><p>The grey bar runs from an option's lowest to its highest total under seven different weightings. The dark mark is its total at the weights set above. If two bars overlap a lot, the order between them depends on what you care about. "Clears minimums" asks whether it reaches 21 of 30 for business, 18 of 25 for technical, 20 of 25 for financial and 12 of 20 for grants.</p></details>
+    <h3 class="gap">Where the points come from</h3>
+    <div id="d-areas"></div>
+    <details class="how"><summary>How to read this chart</summary><p>Each bar shows the share of an area's points that the option earned. A full bar is full marks. The best option in each column is darker. Look for one short bar: it shows what would hold an otherwise good option back.</p></details>
+    </div>
+    <h3 class="gap">Compare ideas within one theme</h3>
+    <p class="note">These questions only make sense inside one theme, so the answers give a separate score and never change the ranking above. Rate each idea from 1 (poor) to 5 (excellent). Your ratings stay in this browser.</p>
+    <label class="inline">Theme <select id="fit-theme"></select></label>
+    <div id="fit"></div>
+    <details id="theme-scores"><summary>II Venture Scores for all 29 themes</summary><p class="note">Press a theme to see its ideas. Every idea shows the II Venture Score of its main theme. Treat two themes less than 5 points apart as level. Eight themes carry the score of one product scored in November, which tends to be higher than a score for a whole theme, so don't compare the two groups closely.</p><div class="scroll" id="d-themes"></div></details>
+    <details><summary>All 13 ratings</summary><p class="note">Each criterion is rated from 1 (poor) to 5 (excellent). Its points are in brackets.</p><div class="scroll" id="d-matrix"></div></details>
+    <details><summary>Compare every option with one baseline</summary>
+      <p class="note">A plus is better than the baseline, a minus is worse and 0 is about the same (within 5% of the points). Weighted net counts each sign by its criterion's points. This is known as a Pugh matrix.</p>
+      <label class="inline">Baseline <select id="d-base"></select></label><div class="scroll" id="d-pugh"></div></details>
+    <details><summary>How easily the order changes</summary>
+      <h3>With other weights</h3><p class="note">Weights are business, technical, financial, grants and running cost, in that order.</p><div class="scroll" id="d-scenarios"></div>
+      <h3>With one slider moved one step</h3><p id="d-steps"></p>
+      <h3>With scores that are off by a point</h3><p class="note">In each of 20,000 runs, every score moves by up to a point and every monthly cost is halved, doubled or anything between.</p><div class="scroll" id="d-runs"></div></details>
+  </section>
+
+  <section id="method" role="tabpanel" aria-labelledby="tab-method" class="prose" hidden>
+    <h2>Where the data comes from</h2>
+    <div data-when="sample">
+      <p>The dashboard opens on made-up businesses. Every name and number in the sample is invented, so nothing in it says anything about the real market.</p>
+      <p>It was designed around the kind of listing found on Starter Story, but includes none of that site's data and has no connection with it. To screen real businesses, collect your own list and open it as a CSV. Read the terms of any site you collect from first: some limit automated collection, reuse or publishing.</p>
+      <p>A file you open is read inside your browser. It isn't uploaded, and it's gone when you close or reload the page.</p>
+    </div>
+    <div data-when="collected" hidden>
+      <p id="collected-note"></p>
+      <p>Revenue is either what a founder told the site or the site's own estimate, and neither is audited. Dates were read for 841 businesses first counted as software at $10K a month or more; the rest show "Not checked".</p>
+    </div>
+    <h2>The screen score</h2>
+    <p>Each idea gets six signals between 0 and 1. The score is their weighted average, times 100. It is a first filter: it can't see competition, local fit or how hard an idea is to sell.</p>
+    <dl>
+      <dt>Revenue evidence</dt><dd>1 if the founder reported it, 0.4 if it is an estimate, 0 if there is none.</dd>
+      <dt>Reachable size</dt><dd>1 for $10K to $100K a month, 0.7 up to $300K, 0.4 above that, 0.5 for $5K to $10K, 0.2 below $5K.</dd>
+      <dt>Lean team</dt><dd>1 for one person, 0.85 for two, 0.6 for three to five, 0.3 for six to ten, 0 above ten. If the team is unknown, the solo score is used.</dd>
+      <dt>Low starting cost</dt><dd>1 up to $1,000, 0.7 up to $5,000, 0.4 up to $20,000, 0.1 above that, 0.5 if unknown.</dd>
+      <dt>Recurring model</dt><dd>1 for subscription, software or usage pricing, 0.5 for one-time or digital products, 0.2 for anything else.</dd>
+      <dt>Organic growth</dt><dd>1 if the listed channels are all unpaid, 0.6 if mixed, 0.3 if all paid, 0.5 if unknown.</dd>
+    </dl>
+    <h2>Dates on revenue figures</h2>
+    <p>An old figure says little about today, so the chart places each idea by the month its figure was dated. "Story" beside a date means the month a founder story was published, which is weaker than a dated figure. "Not sourced" means the listing gives no source. The date doesn't affect the score.</p>
+    <p>In the chart, dots are nudged sideways by up to a few weeks so that ideas with the same month and amount don't hide each other. The table has the exact month.</p>
+    <h2>The II Venture Score</h2>
+    <p>The II Venture Score (Ishafizan's Index) rates a theme from 0 to 100 as a venture for one Python developer working alone from Malaysia. It is not a rating of the businesses in the theme. Someone with other skills, or in another country, would score the themes differently.</p>
+    <p>It uses 13 criteria in five areas: business and regional fit (30 points), technical (25), financial (25), Malaysian grants (20) and near-zero running cost (10). The total is scaled to 100. The minimums are 21 points for business, 18 for technical and 20 for financial, with a separate mark of 12 for grants. Near-zero cost scores 10 at $0 a month and falls in a straight line to 0 at $200.</p>
+    <p>The points are judgements, not measurements. Claude, an AI model, gave all of them, using the author's rubric. Eight themes carry the score of one product in that theme, from a November 2026 ranking that the author signed off. The other 21 are drafts and rate a whole theme.</p>
+    <h3>How far to trust it</h3>
+    <dl>
+      <dt>Small gaps mean nothing</dt><dd>If every score could be off by a point, two themes 4 to 5 points apart swap places in about 13% of tests, and closer ones more often.</dd>
+      <dt>The top group is steady, first place is not</dt><dd>Document data extraction, Compliance software and Developer utility APIs stay in the top five in at least 98% of 20,000 tests with scoring errors. Which of them comes first changes.</dd>
+      <dt>The weights matter less than the scores</dt><dd>With each area's weight anywhere from half to double, the order stays very close to the original (middle rank correlation 0.99).</dd>
+      <dt>Some criteria overlap</dt><dd>Pricing power and path to target rise and fall together, and so do cost to serve and near-zero cost. Leaving out one of each pair keeps the same top five.</dd>
+      <dt>It doesn't predict revenue reliably</dt><dd>Higher-scoring themes earn more in the author's list (rank correlation 0.51 across 26 themes). The link is weaker and could be chance when only founder-reported figures, recent figures or small teams are counted.</dd>
+      <dt>Nobody has checked the scorer yet</dt><dd>One AI model gave every score. Until a person has scored the themes without seeing these, agreement is unknown.</dd>
+    </dl>
+    <p data-when="sample">The scoring guide and test results are in <a href="docs/SCORE_METHOD.md">SCORE_METHOD.md</a>.</p>
+    <h2>Themes</h2>
+    <p>Each idea has one main theme, based on the job the customer pays for, and up to two more if it does more than one job. The theme filter finds an idea under any of its themes. Its II Venture Score comes from the main theme, so all ideas with the same main theme share it.</p>
+    <p>Themes were assigned by Claude, an AI model, from short descriptions. In a repeat check of 100 ideas the main theme matched 92 times, and 99 times if the extra themes count. The same model did both rounds, so this shows consistency, not accuracy.</p>
+    <p>"Non-software" marks businesses that sell goods, services or content, even where the source listed them as software. Online marketplaces count as software when the platform itself is the product. "Unclear" means the description was too thin to tell.</p>
+    <h2>Columns for your own CSV</h2>
+    <p>Only <code>domain</code> (or <code>idea</code>), <code>revenue</code> and <code>evidence</code> are needed. Leave a cell empty if it is unknown.</p>
+    <dl class="cols">
+      <dt><code>revenue</code></dt><dd>US dollars a month, as a plain number</dd>
+      <dt><code>evidence</code></dt><dd>Reported, Estimated or None</dd>
+      <dt><code>rev_date</code></dt><dd>Month of the figure, as YYYY-MM</dd>
+      <dt><code>rev_basis</code></dt><dd>asof, story, unsourced or unknown</dd>
+      <dt><code>type</code></dt><dd>Software or Non-software</dd>
+      <dt><code>team</code>, <code>start_cost</code>, <code>founded</code>, <code>solo_score</code></dt><dd>Plain numbers</dd>
+      <dt><code>model</code>, <code>growth</code>, <code>customers</code>, <code>description</code></dt><dd>Free text</dd>
+      <dt><code>lists</code></dt><dd>Any of saas, ios and ai, joined with +</dd>
+      <dt><code>themes</code></dt><dd>Number and name, main theme first, joined with |, such as "15 Video creation|11 Social media and creators"</dd>
+      <dt><code>shortlisted</code></dt><dd>yes, or empty</dd>
+      <dt><code>id</code>, <code>url</code></dt><dd>A fixed id and a web address</dd>
+    </dl>
+  </section>
+  </main>
+</div>
+<dialog id="info" aria-labelledby="info-title"><div class="dhead"><h2 id="info-title"></h2><button type="button" id="info-close">Close</button></div><div id="info-body"></div></dialog>
+<script src="data/ideas.js"></script>
+<script src="data/decision_scores.js"></script>
+<script src="data/theme_scores.js"></script>
+<script src="js/model.js"></script>
+<script src="data/theme_questions.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/takeaways.js"></script>
+<script src="js/app.js"></script>
+<script src="js/decision.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+theme,label,question
+1,Accuracy,"How well could it handle the messy files customers really have, not clean samples?"
+1,Format changes,How well would it cope when a bank or supplier changes its layout?
+1,Trust,"How willing would customers be to upload these documents to a small, unknown firm?"
+2,Meta dependence,How safe would it be if Meta changed its rules or prices?
+2,Clear payback,How easily could a seller see the extra sales it brings?
+2,Setup,How quickly could a busy shop owner start without help?
+3,Data access,"How reliably can it get orders and fees from Shopee, Lazada and TikTok Shop?"
+3,Fee accuracy,"How well could it keep up with changing fees, vouchers and refunds?"
+3,Local gap,How poorly do the marketplaces' own reports already answer this?
+4,Daily use,How central would it be to the customer's working day?
+4,Switching,"How easily could a customer move over from paper, Excel or WhatsApp?"
+4,Reach,How easily can you find and contact these businesses?
+5,Platform rules,How well does it stay inside Google's and other sites' review rules?
+5,Visible result,How quickly would a customer see more reviews or referrals?
+5,Own edge,How hard would it be for a booking or till system to add the same feature?
+6,Enforcement,How likely is a small firm to be checked or fined?
+6,Expert content,How easily can you get content approved by a qualified person?
+6,Repeat need,How often does the customer have to come back to it?
+7,Call quality,"How well could it handle Malay, English, Chinese and mixed speech?"
+7,Cost per call,How much is left after paying for the model and the phone line?
+7,Failure cost,How little harm would a wrong answer do?
+8,Reliability,How easily could you keep it running and answering quickly?
+8,Hard to copy,How much work would a developer save by not building it?
+8,Usage growth,"How naturally does a customer's use, and bill, grow?"
+10,Data source,How safe is its supply of search or AI-answer data?
+10,Proof,How clearly can a customer see that it improved their traffic?
+11,Platform access,How safe would it be if a social network restricted its API?
+11,Staying power,How likely are creators to keep paying after a few months?
+12,Delivery,How well could a small team keep email or ads out of trouble with providers?
+12,Focus,How clear is the one job it does better than the large suites?
+13,Lawful data,"How well does it stay inside personal-data law, such as Malaysia's PDPA?"
+13,Data cost,How affordable is contact data that is accurate enough?
+14,Store platform,How safe would it be if Shopify or WooCommerce built the same feature?
+14,Sales effect,How clearly would a shop see extra sales or saved time?
+15,Cost per video,How much is left after paying to generate or process each video?
+15,Model risk,How useful would it stay if the big AI firms released a better free tool?
+16,Beyond general AI,How much better is it than asking a general AI tool for the same image?
+16,Repeat use,How often would the same customer need it?
+17,Beyond general AI,How much better is it than a general AI chat tool for this kind of text?
+17,Local language,How much would strong Malay or mixed-language output matter to buyers?
+18,Time to first result,How quickly could a new user publish something useful?
+18,Free rivals,How strong is the reason to pay when free builders exist?
+19,Reliability,How often would it finish the job without a person stepping in?
+19,Model cost,How much is left after paying for the model on each task?
+20,Fit with tools,How easily does it work with the help desk a customer already has?
+20,Measured saving,How clearly could a customer count the support time saved?
+21,Reason to switch,How strong is the reason to leave free tools such as Notion or Google Meet?
+21,Team spread,How naturally does one user bring in the rest of the team?
+22,Local rules,How much do Malaysian payroll and leave rules protect it from foreign tools?
+22,Sensitive data,How well could a small firm protect staff records?
+23,Licence,How sure are you that it needs no licence from Bank Negara or the Securities Commission?
+23,Accuracy,How little harm would a wrong figure do?
+24,Industry access,How easily can you reach an expert and first customers in this industry?
+24,Sales time,How short is the time from first meeting to payment?
+25,Lawful source,How clearly may the data be collected and resold?
+25,Freshness,How easily can the data be kept up to date?
+26,Open source,How strong is the reason to pay when open-source tools exist?
+26,Trust,How willing would a firm be to give it access to code or systems?
+27,Syllabus fit,How closely does it follow an exam that students really sit?
+27,Who pays,"How willing is the parent, school or student to pay each month?"
+28,Claims,How well can it avoid medical claims that need approval?
+28,Habit,How likely are people to still use it after three months?
+29,Repeat use,How often would someone open it in a normal week?
+29,Being found,How easily could people find it without paid ads?
+30,First side,How easily could you bring in the first sellers or members?
+30,Staying on platform,How likely are both sides to keep dealing through it once they have met?
